@@ -9,7 +9,7 @@ import {
   deleteBoats
 } from "../controllers/boat.controller.js";
 import { authMiddleware } from "../middleware/auth.middleware.js";
-import {validator} from "../validator/validator.js";
+import validator from "../validator/index.js";
 import { createBoatSchema, updateBoatSchema, getBoatSchema } from "../validator/schemas/boat.schema.js";
 
 
