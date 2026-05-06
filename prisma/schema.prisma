@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Boat {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+  capacity    Int
+  dimensions  String?
+  price       Float
+  imageUrl    String?
+  isActive    Boolean @default(true)
+  bookings  Booking[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+}
+
+model Booking {
+  id            Int           @id @default(autoincrement())
+  date          DateTime
+  peopleCount   Int
+  durationHours Int
+  status        BookingStatus @default(NEW)
+  totalPrice    Float
+
+  boatId Int
+  boat   Boat @relation(fields: [boatId], references: [id])
+  clientId  Int
+  client    Client  @relation(fields: [clientId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Client {
+  id            Int     @id @default(autoincrement())
+  fullName      String
+  phone         String  @unique
+  email         String? 
+  contactMethod String
+  bookings  Booking[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum BookingStatus {
+  NEW
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
