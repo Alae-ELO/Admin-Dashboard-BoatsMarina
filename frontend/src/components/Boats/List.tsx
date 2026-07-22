@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
-import { mockBoats } from "../data/mockBoats"
-import { Badge } from "../components/ui/Badge"
+import { mockBoats } from "../../data/mockBoats"
+import { Badge } from "../ui/Badge"
 import { ArrowRight } from "lucide-react"
 import { useRef } from "react"
 import gsap from "gsap"
@@ -52,7 +52,7 @@ export default function BoatList() {
                 />
               )}
               <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500" />
-              <Badge variant="accent" className="absolute top-6 right-6 px-4 py-1.5 backdrop-blur-md">
+              <Badge className="absolute top-6 right-6 px-4 py-1.5 backdrop-blur-md">
                 Vessel {boat.id}
               </Badge>
             </div>

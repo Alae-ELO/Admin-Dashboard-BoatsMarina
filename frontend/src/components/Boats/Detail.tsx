@@ -1,8 +1,8 @@
 import { useParams, Link } from "react-router-dom"
 import { useMemo, useRef } from "react"
-import { mockBoats } from "../data/mockBoats"
-import { Button } from "../components/ui/Button"
-import { Badge } from "../components/ui/Badge"
+import { mockBoats } from "../../data/mockBoats"
+import { Button } from "../ui/Button"
+import { Badge } from "../ui/Badge"
 import { Anchor, Calendar, Users, Ruler, Ship, ArrowLeft, Mail, Phone, User, Compass, Wind, Map as MapIcon, Shield } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -16,10 +16,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 const bookingSchema = z.object({
   fullName: z.string().min(3, "Full name is required"),
   phone: z.string().min(10, "Valid phone number is required"),
-  email: z.string().email("Valid email is required"),
+  email: z.email("Valid email is required"),
   startDate: z.string().min(1, "Check-in date is required"),
   endDate: z.string().min(1, "Check-out date is required"),
-  peopleCount: z.string().transform((v) => parseInt(v, 10)),
+  peopleCount: z.number().min(1, "Number of people is required"),
 })
 
 type BookingFormValues = z.infer<typeof bookingSchema>
@@ -47,40 +47,39 @@ export default function BoatDetail() {
     return diffHours * boat.price
   }, [watchDates, boat])
 
-  useGSAP(() => {
-    // Hero Entrance
-    gsap.from(".hero-content > *", {
-      y: 40,
-      autoAlpha: 0,
-      duration: 1,
-      stagger: 0.2,
-      ease: "power3.out"
-    })
+  // useGSAP(() => {
+  //   // Hero Entrance
+  //   gsap.from(".hero-content > *", {
+  //     y: 40,
+  //     autoAlpha: 0,
+  //     duration: 1,
+  //     stagger: 0.2,
+  //     ease: "power3.out"
+  //   })
 
-    // Pinned Presentation Logic
-    const sections = gsap.utils.toArray(".info-section")
+  //   // Pinned Presentation Logic
     
-    ScrollTrigger.create({
-      trigger: ".presentation-area",
-      start: "top top",
-      end: "bottom bottom",
-      pin: ".vessel-sticky-visual",
-      pinSpacing: false,
-    })
+  //   ScrollTrigger.create({
+  //     trigger: ".presentation-area",
+  //     start: "top top",
+  //     end: "bottom bottom",
+  //     pin: ".vessel-sticky-visual",
+  //     pinSpacing: false,
+  //   })
 
-    // Reveal Ledger Rows
-    gsap.from(".ledger-row", {
-      x: -30,
-      autoAlpha: 0,
-      stagger: 0.1,
-      duration: 0.8,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".ledger-container",
-        start: "top 80%",
-      }
-    })
-  }, { scope: container })
+  //   // Reveal Ledger Rows
+  //   gsap.from(".ledger-row", {
+  //     x: -30,
+  //     autoAlpha: 0,
+  //     stagger: 0.1,
+  //     duration: 0.8,
+  //     ease: "power2.out",
+  //     scrollTrigger: {
+  //       trigger: ".ledger-container",
+  //       start: "top 80%",
+  //     }
+  //   })
+  // }, { scope: container })
 
   if (!boat) return <div className="p-20 text-center">Vessel not found.</div>
 
@@ -107,7 +106,6 @@ export default function BoatDetail() {
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Access Fleet Archive
           </Link>
           <div className="flex flex-col items-center">
-            <Badge variant="accent" className="mb-8 px-6 py-2 text-xs backdrop-blur-sm border-white/20">Premier Class — Vessel {boat.id}</Badge>
             <h1 className="text-9xl font-heading-public tracking-tighter uppercase mb-8 leading-[0.85]">{boat.name}</h1>
             <p className="text-2xl italic font-light opacity-80 max-w-2xl mx-auto leading-relaxed">
               "{boat.description}"
@@ -124,10 +122,6 @@ export default function BoatDetail() {
               <span className="text-3xl font-heading-public tracking-tight">{boat.capacity}<span className="text-sm opacity-40"> Guests</span></span>
             </div>
           </div>
-        </div>
-
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
-          <Compass className="w-8 h-8" />
         </div>
       </section>
 
