@@ -7,13 +7,27 @@ datasource db {
   provider = "sqlite"
 }
 
-model Admin {
+model Staff {
   id       Int    @id @default(autoincrement())
   email    String @unique
   password String
-
+  role     StaffRoles @default(ADMIN)
+  name     String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model StaffTasks {
+  id   int @id @default(autoincrement())
+  title String
+  description String?
+  date   DateTime
+
+  staffId int 
+  staff  Staff @relation(fields: [staffId], references: [id])
+  
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Boat {
@@ -34,11 +48,11 @@ model Boat {
 
 model Booking {
   id            Int           @id @default(autoincrement())
-  date          DateTime
+  startdate        DateTime
+  enddate          DateTime
   peopleCount   Int
   durationHours Int
   status        BookingStatus @default(NEW)
-  totalPrice    Float
 
   boatId Int
   boat   Boat @relation(fields: [boatId], references: [id])
@@ -46,6 +60,15 @@ model Booking {
   client    Client  @relation(fields: [clientId], references: [id])
 
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model notification {
+  id  Int @id @default(autoincrement())
+  content String 
+  
+  createdAt DateTime @default(now())
+  resiveAt DateTime
   updatedAt DateTime @updatedAt
 }
 
@@ -61,10 +84,25 @@ model Client {
   updatedAt DateTime @updatedAt
 }
 
+model HistoryBoocking {
+
+}
+
+
+
+
 enum BookingStatus {
   NEW
   PENDING
   CONFIRMED
   CANCELLED
-  COMPLETED
+}
+
+enum StaffRoles{
+  CHEF
+  CAPITAN
+  FIRST MATE 
+  COMMERCAIL
+  CLIENT SERVICE
+  ASSISTANE ADMINSTRATIVE
 }
